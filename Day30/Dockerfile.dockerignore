@@ -1,0 +1,17 @@
+**/bin
+**/obj
+**/node_modules
+**/.git
+**/.vs
+**/.vscode
+**/dist
+**/coverage
+**/.env
+**/.env.*
+!**/.env.example
+NotesApp/
+product-list/
+certs/
+secrets/
+package*.json
+README.md

@@ -1,0 +1,14 @@
+.git
+.vs
+.vscode
+.idea
+node_modules
+product-list
+package*.json
+**/bin
+**/obj
+**/.env
+**/.env.*
+!**/.env.example
+*.user
+*.suo

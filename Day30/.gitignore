@@ -1,0 +1,11 @@
+/.env
+/certs/
+/secrets/
+**/.env
+**/.env.*
+!**/.env.example
+!product-list/.env.production
+**/node_modules/
+**/dist/
+**/bin/
+**/obj/

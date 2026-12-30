@@ -1,0 +1,126 @@
+@api_HostAddress = http://localhost:5203
+
+### List products (paginated)
+GET {{api_HostAddress}}/api/products?page=1&pageSize=10
+Accept: application/json
+
+### Reject invalid pagination values
+GET {{api_HostAddress}}/api/products?page=0&pageSize=10
+Accept: application/json
+
+### Get a product by ID
+GET {{api_HostAddress}}/api/products/1
+Accept: application/json
+
+### Get a missing product
+GET {{api_HostAddress}}/api/products/99999
+Accept: application/json
+
+### Create a product
+# @name createProduct
+POST {{api_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Bluetooth Keyboard",
+  "price": 1299.00,
+  "stock": 12,
+  "categoryId": 1
+}
+
+### Update a product
+PUT {{api_HostAddress}}/api/products/{{createProduct.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse Updated",
+  "price": 849.00,
+  "stock": 30,
+  "categoryId": 1
+}
+
+### Soft-delete a product
+DELETE {{api_HostAddress}}/api/products/{{createProduct.response.body.$.id}}
+
+### List categories
+GET {{api_HostAddress}}/api/categories
+Accept: application/json
+
+### Get a category by ID
+GET {{api_HostAddress}}/api/categories/1
+Accept: application/json
+
+### Create a category
+# @name createCategory
+POST {{api_HostAddress}}/api/categories
+Content-Type: application/json
+
+{
+  "name": "Books",
+  "description": "Books and learning materials"
+}
+
+### Update a category
+PUT {{api_HostAddress}}/api/categories/{{createCategory.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "name": "Books & Learning",
+  "description": "Books and learning materials"
+}
+
+### Reject deleting a category assigned to products
+DELETE {{api_HostAddress}}/api/categories/1
+
+### Delete an unused category
+DELETE {{api_HostAddress}}/api/categories/{{createCategory.response.body.$.id}}
+
+### Record a purchase of 50 units for product 1
+# @name createPurchase
+POST {{api_HostAddress}}/api/purchases
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 50,
+  "unitCost": 12.50,
+  "supplier": "Sample Supplier"
+}
+
+### List purchases
+GET {{api_HostAddress}}/api/purchases
+Accept: application/json
+
+### Get the created purchase
+GET {{api_HostAddress}}/api/purchases/{{createPurchase.response.body.$.id}}
+Accept: application/json
+
+### Verify product 1 stock increased by 50 (initial seeded stock: 35, expected: 85)
+GET {{api_HostAddress}}/api/products/1
+Accept: application/json
+
+### Get current inventory for all active products
+GET {{api_HostAddress}}/api/inventory
+Accept: application/json
+
+### Get current inventory for a product
+GET {{api_HostAddress}}/api/inventory/1
+Accept: application/json
+
+### Get products at or below the default low-stock threshold (10)
+GET {{api_HostAddress}}/api/inventory/low-stock
+Accept: application/json
+
+### Reject a negative low-stock threshold
+GET {{api_HostAddress}}/api/inventory/low-stock?threshold=-1
+Accept: application/json
+
+### Summarize purchases by product
+GET {{api_HostAddress}}/api/reports/purchases-summary
+Accept: application/json
+
+### Summarize sales by product
+GET {{api_HostAddress}}/api/reports/sales-summary
+Accept: application/json
+
+###
